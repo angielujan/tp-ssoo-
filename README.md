@@ -1,2 +1,2 @@
 # tp-ssoo-
-Scrips paraa correr el tp 
+Scrips para correr el tp 
