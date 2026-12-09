@@ -1,0 +1,31 @@
+﻿#!/bin/bash
+# uso: ./correr.sh <prueba> <storage|placa|planificador|core|limpiar> [nro_core | job]
+TP=${TP:-$HOME/tp-2026-2c-kernel-con-limon}
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+
+
+case $1 in
+  fifo)     E=01_planificacion; V=FIFO;        R=01_planificacion_fifo;  J=PLANIFICACION.asm ;;
+  rr)       E=01_planificacion; V=RR;          R=01_planificacion_rr;    J=PLANIFICACION.asm ;;
+  hrrn)     E=01_planificacion; V=HRRN;        R=01_planificacion_hrrn;  J=PLANIFICACION.asm ;;
+  lru)      E=02_memoria;       V=LRU;         R=02_memoria_lru;         J=MEMORIA.asm ;;
+  clock)    E=02_memoria;       V=CLOCK-M;     R=02_memoria_clockm;      J=MEMORIA.asm ;;
+  serv)     E=03_servicios;     V=.;           R=03_servicios;           J=SERVICIOS.asm ;;
+  ck)       E=04_storage;       V=checkpoints; R=04_storage_checkpoints; J=ST_ENTRENAR.asm ;;
+  fs)       E=04_storage;       V=fs_lleno;    R=04_storage_fs_lleno;    J=FS_A.asm ;;
+  ja)       E=05_journal;       V=A;           R=05_journal_a;           J=JOURNAL.asm ;;
+  jb)       E=05_journal;       V=B;           R=05_journal_b;           J=JOURNAL.asm ;;
+  estab)    E=06_estabilidad;   V=.;           R=06_estabilidad;         J=ESTABILIDAD.asm ;;
+  *) echo "pruebas: fifo rr hrrn lru clock serv ck fs ja jb estab"; exit 1 ;;
+esac
+C=$PWD/escenarios/$E/configs
+
+
+case $2 in
+  limpiar)      rm -rf "./runtime/$R"; mkdir -p "./runtime/$R/storage"; rm -f ./*.log ;;
+  storage)      exec "$TP/storage/bin/storage" "$C/$V/storage.config" ;;
+  placa)        exec "$TP/placa/bin/placa" "$C/$V/placa.config" ;;
+  planificador) exec "$TP/planificador/bin/planificador" "$C/$V/planificador.config" "${3:-$J}" ;;
+  core)         exec "$TP/core/bin/core" "$C/core-${3:-1}.config" "${3:-1}" ;;
+  *) echo "modulos: limpiar storage placa planificador core"; exit 1 ;;
+esac
