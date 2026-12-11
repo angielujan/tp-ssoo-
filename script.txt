@@ -11,7 +11,7 @@ case $1 in
   lru)      E=02_memoria;       V=LRU;         R=02_memoria_lru;         J=MEMORIA.asm ;;
   clock)    E=02_memoria;       V=CLOCK-M;     R=02_memoria_clockm;      J=MEMORIA.asm ;;
   serv)     E=03_servicios;     V=.;           R=03_servicios;           J=SERVICIOS.asm ;;
-  ck)       E=04_storage;       V=checkpoints; R=04_storage_checkpoints; J=ST_ENTRENAR.asm ;;
+  ck)       E=04_storage;       V=checkpoints; R=04_storage_checkpoints; J=ST_ENTRENAR.asm ;; 
   fs)       E=04_storage;       V=fs_lleno;    R=04_storage_fs_lleno;    J=FS_A.asm ;;
   ja)       E=05_journal;       V=A;           R=05_journal_a;           J=JOURNAL.asm ;;
   jb)       E=05_journal;       V=B;           R=05_journal_b;           J=JOURNAL.asm ;;
